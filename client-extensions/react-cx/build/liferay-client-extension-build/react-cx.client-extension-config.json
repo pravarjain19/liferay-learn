@@ -1,0 +1,17 @@
+{
+  "com.liferay.client.extension.type.configuration.CETConfiguration~liferay-sample-custom-element-4" : {
+    ":configurator:policy" : "force",
+    "baseURL" : "${portalURL}/o/react-cx",
+    "buildTimestamp" : 1760615439416,
+    "description" : "",
+    "dxp.lxc.liferay.com.virtualInstanceId" : "default",
+    "name" : "Liferay Sample Custom Element 4",
+    "projectId" : "reactcx",
+    "projectName" : "react-cx",
+    "properties" : [ ],
+    "sourceCodeURL" : "",
+    "type" : "customElement",
+    "typeSettings" : [ "friendlyURLMapping=liferay-sample-custom-element-4", "instanceable=false", "urls=index.055601ef9f8fc31900da.js", "useESM=true", "htmlElementName=liferay-sample-custom-element-4", "portletCategoryName=category.client-extensions" ],
+    "webContextPath" : "/react-cx"
+  }
+}
