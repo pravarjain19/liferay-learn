@@ -1,32 +1,37 @@
-import { useState } from 'react'
-import './App.css'
+import React from 'react';
+import {useQuery} from '@tanstack/react-query';
+
+// Fetch function
+const fetchUsers = async () => {
+    const response = await fetch('https://jsonplaceholder.typicode.com/users');
+    if (!response.ok) {
+        throw new Error('Network response was not ok');
+    }
+    return response.json();
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+    const {data, isPending, isError, error} = useQuery({
+        queryKey: ['users'],
+        queryFn: fetchUsers,
+        staleTime : 30 *1000
+    });
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
+    if (isPending) return <p>Loading users...</p>;
+    if (isError) return <p>Error: {error.message}</p>;
 
-        </a>
-        <a href="https://react.dev" target="_blank">
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-        Learn liferay Pravar is best
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    return (
+        <div>
+            <h1>Users List</h1>
+            <ul>
+                {data.map(user => (
+                    <li key={user.id}>
+                        <strong>{user.name}</strong> ({user.email})
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
 }
 
-export default App
+export default App;
